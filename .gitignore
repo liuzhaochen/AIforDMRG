@@ -1,0 +1,8 @@
+/build/
+/runs/
+/external/
+__pycache__/
+*.py[cod]
+*.mps
+*.restart
+*.restart.lock

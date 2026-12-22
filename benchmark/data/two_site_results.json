@@ -1,0 +1,1526 @@
+{
+  "hardware": "dual-socket Intel Xeon E5-2667 v3",
+  "physical_cores": 16,
+  "algorithm": "two-site DMRG",
+  "scalar_type": "FP64",
+  "max_krylov_dimension": 5,
+  "cases": [
+    {
+      "model": "Hubbard",
+      "geometry": "8x4",
+      "symmetry": "ChargeSz",
+      "cap": 1024,
+      "cap_unit": "states",
+      "particles": 28,
+      "initial_center_states": 1024,
+      "initial_max_states": 1024,
+      "measurements": [
+        {
+          "library": "AIforDMRG",
+          "timing_source": "solver sweep timer",
+          "measured_sweeps": 3,
+          "median_seconds": 3.612975516,
+          "final_energy": -23.44544747931139,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 3.972223447,
+              "energy": -23.425770084822407,
+              "local_energy": -23.4257700848224,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 1024,
+              "max_full_dimension": 1024,
+              "full_bonds": 21,
+              "matvec_calls": 311,
+              "norm_error": 0,
+              "discarded": 0.0004073576145577522
+            },
+            {
+              "sweep": 2,
+              "seconds": 3.612975516,
+              "energy": -23.44118976801288,
+              "local_energy": -23.44118976801288,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 1024,
+              "max_full_dimension": 1024,
+              "full_bonds": 21,
+              "matvec_calls": 311,
+              "norm_error": 2.220446049250313e-16,
+              "discarded": 0.0004574755139121192
+            },
+            {
+              "sweep": 3,
+              "seconds": 3.586451032,
+              "energy": -23.44544747931139,
+              "local_energy": -23.44544747931139,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 1024,
+              "max_full_dimension": 1024,
+              "full_bonds": 21,
+              "matvec_calls": 311,
+              "norm_error": 0,
+              "discarded": 0.00047115861138748524
+            }
+          ],
+          "measurement_date": "2026-12-22"
+        },
+        {
+          "library": "ITensor C++",
+          "timing_source": "sweep observer; separate validation time excluded",
+          "measured_sweeps": 3,
+          "median_seconds": 28.569173706,
+          "final_energy": -23.445450814688414,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 28.921636,
+              "energy": -23.425761468228163,
+              "local_energy": -23.425761468228295,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": 21,
+              "norm_error": 4.884981308350689e-15,
+              "discarded": 4.203036050466511e-05
+            },
+            {
+              "sweep": 2,
+              "seconds": 28.569173706,
+              "energy": -23.44119063057719,
+              "local_energy": -23.441190630577157,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": 21,
+              "norm_error": 1.6653345369377348e-15,
+              "discarded": 4.444060915039744e-05
+            },
+            {
+              "sweep": 3,
+              "seconds": 28.543174259,
+              "energy": -23.445450814688414,
+              "local_energy": -23.44545081468842,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": 21,
+              "norm_error": 1.7763568394002505e-15,
+              "discarded": 4.492228229416588e-05
+            }
+          ],
+          "measurement_date": "2026-12-22",
+          "initial_energy": -23.366972425418826,
+          "initial_norm": 0.9999999999999996
+        },
+        {
+          "library": "Block2",
+          "timing_source": "sum of library-reported half-sweep times",
+          "measured_sweeps": 3,
+          "median_seconds": 22.833,
+          "final_energy": -23.445448423001928,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 22.86,
+              "local_energy": -23.4257701466,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": null,
+              "matvec_calls": 310
+            },
+            {
+              "sweep": 2,
+              "seconds": 22.762,
+              "local_energy": -23.4411915898,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": null,
+              "matvec_calls": 310
+            },
+            {
+              "sweep": 3,
+              "seconds": 22.833,
+              "local_energy": -23.445448423,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": null,
+              "matvec_calls": 307
+            }
+          ],
+          "measurement_date": "2026-12-20–21"
+        },
+        {
+          "library": "ITensorMPS.jl",
+          "timing_source": "library-reported sweep time",
+          "measured_sweeps": 3,
+          "median_seconds": 119.002,
+          "final_energy": -23.445434188929813,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 119.002,
+              "local_energy": -23.425663259165496,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": 15,
+              "matvec_calls": 310,
+              "observer_wall_seconds": 120.69447088241577
+            },
+            {
+              "sweep": 2,
+              "seconds": 117.794,
+              "local_energy": -23.441153460502264,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": 19,
+              "matvec_calls": 310,
+              "observer_wall_seconds": 117.79415607452393
+            },
+            {
+              "sweep": 3,
+              "seconds": 119.837,
+              "local_energy": -23.44543418892986,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": 18,
+              "matvec_calls": 310,
+              "observer_wall_seconds": 119.83670401573181
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "gc_seconds": 86.116171018,
+          "compile_seconds": 0.0
+        },
+        {
+          "library": "MPSKit",
+          "timing_source": "finalize callback interval",
+          "measured_sweeps": 3,
+          "median_seconds": 74.20317101478577,
+          "final_energy": -23.445447472661584,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 81.0611560344696,
+              "energy": -23.425770064034733,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 1024,
+              "max_full_dimension": 1024,
+              "full_bonds": 21,
+              "matvec_calls": 305,
+              "extra_local_residual_matvec_calls": 61
+            },
+            {
+              "sweep": 2,
+              "seconds": 73.86667513847351,
+              "energy": -23.441189760352657,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 1024,
+              "max_full_dimension": 1024,
+              "full_bonds": 21,
+              "matvec_calls": 305,
+              "extra_local_residual_matvec_calls": 61
+            },
+            {
+              "sweep": 3,
+              "seconds": 74.20317101478577,
+              "energy": -23.445447472661584,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 1024,
+              "max_full_dimension": 1024,
+              "full_bonds": 21,
+              "matvec_calls": 305,
+              "extra_local_residual_matvec_calls": 61
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "gc_seconds": 7.58124366,
+          "compile_seconds": 0.0
+        },
+        {
+          "library": "DMRGKit",
+          "timing_source": "library-reported sweep time",
+          "measured_sweeps": 3,
+          "median_seconds": 49.889,
+          "final_energy": -23.445447479311383,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 48.719,
+              "local_energy": -23.42577008482242,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 1024,
+              "max_full_dimension": 1024,
+              "full_bonds": 21,
+              "matvec_calls": 310,
+              "norm_error": 0.0,
+              "observer_wall_seconds": 49.62561821937561
+            },
+            {
+              "sweep": 2,
+              "seconds": 50.149,
+              "local_energy": -23.4411897680129,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 1024,
+              "max_full_dimension": 1024,
+              "full_bonds": 21,
+              "matvec_calls": 310,
+              "norm_error": 0.0,
+              "observer_wall_seconds": 50.14863991737366
+            },
+            {
+              "sweep": 3,
+              "seconds": 49.889,
+              "local_energy": -23.44544747931138,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 1024,
+              "max_full_dimension": 1024,
+              "full_bonds": 21,
+              "matvec_calls": 310,
+              "norm_error": 2.220446049250313e-16,
+              "observer_wall_seconds": 49.88949704170227
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "gc_seconds": 5.626890779,
+          "compile_seconds": 0.002147284,
+          "configuration": "2:8",
+          "initial_energy": -23.36697242541885,
+          "initial_norm": 0.9999999999999981,
+          "factorize": false
+        }
+      ]
+    },
+    {
+      "model": "Hubbard",
+      "geometry": "8x4",
+      "symmetry": "ChargeSz",
+      "cap": 2048,
+      "cap_unit": "states",
+      "particles": 28,
+      "initial_center_states": 2048,
+      "initial_max_states": 2048,
+      "measurements": [
+        {
+          "library": "AIforDMRG",
+          "timing_source": "solver sweep timer",
+          "measured_sweeps": 3,
+          "median_seconds": 14.839784119,
+          "final_energy": -23.521909955200513,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 15.356822678,
+              "energy": -23.37346988516756,
+              "local_energy": -23.37346988516755,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 2048,
+              "max_full_dimension": 2048,
+              "full_bonds": 21,
+              "matvec_calls": 311,
+              "norm_error": 2.220446049250313e-16,
+              "discarded": 0.0001730594212948597
+            },
+            {
+              "sweep": 2,
+              "seconds": 14.839784119,
+              "energy": -23.505390496788024,
+              "local_energy": -23.505390496788028,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 2048,
+              "max_full_dimension": 2048,
+              "full_bonds": 21,
+              "matvec_calls": 311,
+              "norm_error": 1.1102230246251565e-16,
+              "discarded": 0.00017237251462867475
+            },
+            {
+              "sweep": 3,
+              "seconds": 14.509154502,
+              "energy": -23.521909955200513,
+              "local_energy": -23.521909955200517,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 2048,
+              "max_full_dimension": 2048,
+              "full_bonds": 21,
+              "matvec_calls": 311,
+              "norm_error": 4.440892098500626e-16,
+              "discarded": 0.00020107878386346653
+            }
+          ],
+          "measurement_date": "2026-12-22"
+        },
+        {
+          "library": "ITensor C++",
+          "timing_source": "sweep observer; separate validation time excluded",
+          "measured_sweeps": 3,
+          "median_seconds": 117.020552667,
+          "final_energy": -23.521964703940643,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 118.638220568,
+              "energy": -23.373464155797958,
+              "local_energy": -23.373464155797933,
+              "max_states": 2048,
+              "center_states": 2048,
+              "full_bonds": 21,
+              "norm_error": 1.9984014443252818e-15,
+              "discarded": 2.405869854617631e-05
+            },
+            {
+              "sweep": 2,
+              "seconds": 116.745466937,
+              "energy": -23.505512824686022,
+              "local_energy": -23.50551282468607,
+              "max_states": 2048,
+              "center_states": 2048,
+              "full_bonds": 21,
+              "norm_error": 8.881784197001252e-16,
+              "discarded": 1.6268799757465874e-05
+            },
+            {
+              "sweep": 3,
+              "seconds": 117.020552667,
+              "energy": -23.521964703940643,
+              "local_energy": -23.52196470394064,
+              "max_states": 2048,
+              "center_states": 2048,
+              "full_bonds": 21,
+              "norm_error": 4.440892098500626e-16,
+              "discarded": 1.649209378252715e-05
+            }
+          ],
+          "measurement_date": "2026-12-22",
+          "initial_energy": -22.960716345794996,
+          "initial_norm": 1.0000000000000013
+        },
+        {
+          "library": "Block2",
+          "timing_source": "sum of library-reported half-sweep times",
+          "measured_sweeps": 3,
+          "median_seconds": 124.36,
+          "final_energy": -23.52193454760982,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 124.65299999999999,
+              "local_energy": -23.3732845847,
+              "max_states": 2048,
+              "center_states": 2048,
+              "full_bonds": null,
+              "matvec_calls": 310
+            },
+            {
+              "sweep": 2,
+              "seconds": 124.36,
+              "local_energy": -23.5053467138,
+              "max_states": 2048,
+              "center_states": 2048,
+              "full_bonds": null,
+              "matvec_calls": 310
+            },
+            {
+              "sweep": 3,
+              "seconds": 121.624,
+              "local_energy": -23.5219345476,
+              "max_states": 2048,
+              "center_states": 2048,
+              "full_bonds": null,
+              "matvec_calls": 310
+            }
+          ],
+          "measurement_date": "2026-12-20–21"
+        },
+        {
+          "library": "ITensorMPS.jl",
+          "timing_source": "library-reported sweep time",
+          "measured_sweeps": 3,
+          "median_seconds": 391.753,
+          "final_energy": -23.521875008691563,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 395.874,
+              "local_energy": -23.373454824066467,
+              "max_states": 2048,
+              "center_states": 2048,
+              "full_bonds": 16,
+              "matvec_calls": 310,
+              "observer_wall_seconds": 401.0365500450134
+            },
+            {
+              "sweep": 2,
+              "seconds": 391.753,
+              "local_energy": -23.50532809333323,
+              "max_states": 2048,
+              "center_states": 2048,
+              "full_bonds": 13,
+              "matvec_calls": 310,
+              "observer_wall_seconds": 391.75330686569214
+            },
+            {
+              "sweep": 3,
+              "seconds": 386.554,
+              "local_energy": -23.521875008691605,
+              "max_states": 2048,
+              "center_states": 2046,
+              "full_bonds": 14,
+              "matvec_calls": 310,
+              "observer_wall_seconds": 386.5543141365051
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "gc_seconds": 163.936874589,
+          "compile_seconds": 0.0
+        },
+        {
+          "library": "MPSKit",
+          "timing_source": "finalize callback interval",
+          "measured_sweeps": 3,
+          "median_seconds": 250.6949520111084,
+          "final_energy": -23.521882876982097,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 288.3325011730194,
+              "energy": -23.37241389900004,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 2048,
+              "max_full_dimension": 2048,
+              "full_bonds": 21,
+              "matvec_calls": 305,
+              "extra_local_residual_matvec_calls": 61
+            },
+            {
+              "sweep": 2,
+              "seconds": 250.6949520111084,
+              "energy": -23.50492579874426,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 2048,
+              "max_full_dimension": 2048,
+              "full_bonds": 21,
+              "matvec_calls": 305,
+              "extra_local_residual_matvec_calls": 61
+            },
+            {
+              "sweep": 3,
+              "seconds": 250.24502396583557,
+              "energy": -23.521882876982097,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 2048,
+              "max_full_dimension": 2048,
+              "full_bonds": 21,
+              "matvec_calls": 305,
+              "extra_local_residual_matvec_calls": 61
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "gc_seconds": 13.277020004,
+          "compile_seconds": 0.0
+        }
+      ]
+    },
+    {
+      "model": "Hubbard",
+      "geometry": "8x4",
+      "symmetry": "ChargeSz",
+      "cap": 4096,
+      "cap_unit": "states",
+      "particles": 28,
+      "initial_center_states": 4096,
+      "initial_max_states": 4096,
+      "measurements": [
+        {
+          "library": "AIforDMRG",
+          "timing_source": "solver sweep timer",
+          "measured_sweeps": 1,
+          "median_seconds": 81.303712125,
+          "final_energy": -23.55215188403389,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 81.303712125,
+              "energy": -23.55215188403389,
+              "local_energy": -23.55215188403389,
+              "max_states": 4096,
+              "center_states": 4096,
+              "center_full_dimension": 4096,
+              "max_full_dimension": 4096,
+              "full_bonds": 19,
+              "matvec_calls": 311,
+              "norm_error": 0,
+              "discarded": 6.924076846642332e-05
+            }
+          ],
+          "measurement_date": "2026-12-22"
+        },
+        {
+          "library": "ITensor C++",
+          "timing_source": "sweep observer; separate validation time excluded",
+          "measured_sweeps": 1,
+          "median_seconds": 582.134741177,
+          "final_energy": -23.552151855731786,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 582.134741177,
+              "energy": -23.552151855731786,
+              "local_energy": -23.55215185573183,
+              "max_states": 4096,
+              "norm_error": 8.881784197001252e-16,
+              "discarded": 5.448501751314546e-06
+            }
+          ],
+          "measurement_date": "2026-12-22",
+          "initial_energy": -23.534211972491224,
+          "initial_norm": 0.9999999999999996
+        },
+        {
+          "library": "Block2",
+          "timing_source": "sum of library-reported half-sweep times",
+          "measured_sweeps": 1,
+          "median_seconds": 558.249,
+          "final_energy": -23.552153264976113,
+          "sweeps": [
+            {
+              "seconds": 558.249,
+              "energy": -23.552153264976113,
+              "local_energy": -23.552303298727864,
+              "max_states": 4096,
+              "center_states": 4096,
+              "center_full_dimension": 4096,
+              "max_full_dimension": 4096,
+              "full_bonds": 20,
+              "matvec_calls": 310,
+              "sweep": 1
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "initial_energy": -23.534211972491192,
+          "initial_norm": 1.0000000000000009,
+          "configuration": "16:1",
+          "cutoff": 1e-20
+        },
+        {
+          "library": "ITensorMPS.jl",
+          "timing_source": "library-reported sweep time",
+          "measured_sweeps": 1,
+          "median_seconds": 1410.026,
+          "final_energy": -23.55214680360707,
+          "sweeps": [
+            {
+              "seconds": 1410.026,
+              "energy": -23.55214680360707,
+              "local_energy": -23.55214680360706,
+              "max_states": 4096,
+              "center_states": 4095,
+              "full_bonds": 7,
+              "matvec_calls": 310,
+              "sweep": 1
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "initial_energy": -23.534211972491224,
+          "initial_norm": 0.9999999999999996,
+          "gc_seconds": 112.967576415,
+          "compile_seconds": 0.433928763,
+          "configuration": "block:1"
+        },
+        {
+          "library": "MPSKit",
+          "timing_source": "library-reported sweep log (rounded)",
+          "measured_sweeps": 1,
+          "median_seconds": 1153.1999999999998,
+          "final_energy": -23.552151881591865,
+          "sweeps": [
+            {
+              "seconds": 1153.1999999999998,
+              "energy": -23.552151881591865,
+              "max_states": 4096,
+              "center_states": 4096,
+              "center_full_dimension": 4096,
+              "max_full_dimension": 4096,
+              "full_bonds": 19,
+              "matvec_calls": 305,
+              "extra_local_residual_matvec_calls": 61,
+              "sweep": 1
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "initial_energy": -23.53421197249122,
+          "initial_norm": 0.9999999999999982,
+          "gc_seconds": 16.913160102,
+          "compile_seconds": 0.032231919,
+          "configuration": "2:8"
+        }
+      ]
+    },
+    {
+      "model": "Hubbard",
+      "geometry": "8x4",
+      "symmetry": "ChargeSU2",
+      "cap": 1024,
+      "cap_unit": "multiplets",
+      "particles": 28,
+      "initial_center_states": 1024,
+      "initial_max_states": 1024,
+      "measurements": [
+        {
+          "library": "AIforDMRG",
+          "timing_source": "solver sweep timer",
+          "measured_sweeps": 3,
+          "median_seconds": 4.296097412,
+          "final_energy": -23.537623580849544,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 4.840191493,
+              "energy": -23.537623553224844,
+              "local_energy": -23.537623553224847,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 2741,
+              "max_full_dimension": 2816,
+              "full_bonds": 21,
+              "matvec_calls": 311,
+              "norm_error": 1.1102230246251565e-16,
+              "discarded": 0.00012668409474967
+            },
+            {
+              "sweep": 2,
+              "seconds": 4.296097412,
+              "energy": -23.53762355733836,
+              "local_energy": -23.537623557338357,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 2741,
+              "max_full_dimension": 2816,
+              "full_bonds": 21,
+              "matvec_calls": 311,
+              "norm_error": 2.220446049250313e-16,
+              "discarded": 0.00012668496013914867
+            },
+            {
+              "sweep": 3,
+              "seconds": 4.283966995,
+              "energy": -23.537623580849544,
+              "local_energy": -23.53762358084955,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 2741,
+              "max_full_dimension": 2816,
+              "full_bonds": 21,
+              "matvec_calls": 311,
+              "norm_error": 2.220446049250313e-16,
+              "discarded": 0.0001266855611162232
+            }
+          ],
+          "measurement_date": "2026-12-22"
+        },
+        {
+          "library": "Block2",
+          "timing_source": "sum of library-reported half-sweep times",
+          "measured_sweeps": 3,
+          "median_seconds": 30.608,
+          "final_energy": -23.537623586210238,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 30.615000000000002,
+              "local_energy": -23.5376235579,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": null,
+              "matvec_calls": 298
+            },
+            {
+              "sweep": 2,
+              "seconds": 30.608,
+              "local_energy": -23.537623563,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": null,
+              "matvec_calls": 288
+            },
+            {
+              "sweep": 3,
+              "seconds": 30.515,
+              "local_energy": -23.5376235862,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": null,
+              "matvec_calls": 288
+            }
+          ],
+          "measurement_date": "2026-12-20–21"
+        },
+        {
+          "library": "MPSKit",
+          "timing_source": "finalize callback interval",
+          "measured_sweeps": 3,
+          "median_seconds": 142.06849789619446,
+          "final_energy": -23.537623580851147,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 170.81812500953674,
+              "energy": -23.537623553226354,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 2741,
+              "max_full_dimension": 2816,
+              "full_bonds": 21,
+              "matvec_calls": 305,
+              "extra_local_residual_matvec_calls": 61
+            },
+            {
+              "sweep": 2,
+              "seconds": 142.06849789619446,
+              "energy": -23.53762355733992,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 2741,
+              "max_full_dimension": 2816,
+              "full_bonds": 21,
+              "matvec_calls": 305,
+              "extra_local_residual_matvec_calls": 61
+            },
+            {
+              "sweep": 3,
+              "seconds": 140.94947218894958,
+              "energy": -23.537623580851147,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 2741,
+              "max_full_dimension": 2816,
+              "full_bonds": 21,
+              "matvec_calls": 305,
+              "extra_local_residual_matvec_calls": 61
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "gc_seconds": 11.597930778,
+          "compile_seconds": 0.0
+        },
+        {
+          "library": "DMRGKit",
+          "timing_source": "library-reported sweep time",
+          "measured_sweeps": 3,
+          "median_seconds": 54.574,
+          "final_energy": -23.536841984176043,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 54.138,
+              "local_energy": -23.536914152103037,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 2541,
+              "max_full_dimension": 2684,
+              "full_bonds": 21,
+              "matvec_calls": 310,
+              "norm_error": 0.0,
+              "observer_wall_seconds": 54.50452208518982
+            },
+            {
+              "sweep": 2,
+              "seconds": 55.004,
+              "local_energy": -23.536852941649904,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 2532,
+              "max_full_dimension": 2684,
+              "full_bonds": 21,
+              "matvec_calls": 310,
+              "norm_error": 0.0,
+              "observer_wall_seconds": 55.004631996154785
+            },
+            {
+              "sweep": 3,
+              "seconds": 54.574,
+              "local_energy": -23.53684198417605,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 2530,
+              "max_full_dimension": 2684,
+              "full_bonds": 21,
+              "matvec_calls": 310,
+              "norm_error": 4.440892098500626e-16,
+              "observer_wall_seconds": 54.574419021606445
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "gc_seconds": 6.604510698,
+          "compile_seconds": 0.002554866,
+          "configuration": "16:1",
+          "initial_energy": -23.537623579246834,
+          "initial_norm": 1.0000000000000113,
+          "factorize": false
+        }
+      ]
+    },
+    {
+      "model": "Hubbard",
+      "geometry": "8x4",
+      "symmetry": "ChargeSU2",
+      "cap": 2048,
+      "cap_unit": "multiplets",
+      "particles": 28,
+      "initial_center_states": 2048,
+      "initial_max_states": 2048,
+      "measurements": [
+        {
+          "library": "AIforDMRG",
+          "timing_source": "solver sweep timer",
+          "measured_sweeps": 1,
+          "median_seconds": 21.021615903,
+          "final_energy": -23.55844286746234,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 21.021615903,
+              "energy": -23.55844286746234,
+              "local_energy": -23.55844286746234,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 5660,
+              "max_full_dimension": 5765,
+              "full_bonds": 19,
+              "matvec_calls": 311,
+              "norm_error": 4.440892098500626e-16,
+              "discarded": 3.6380169543268104e-05
+            }
+          ],
+          "measurement_date": "2026-12-22"
+        },
+        {
+          "library": "Block2",
+          "timing_source": "sum of library-reported half-sweep times",
+          "measured_sweeps": 1,
+          "median_seconds": 156.53699999999998,
+          "final_energy": -23.558442868872795,
+          "sweeps": [
+            {
+              "seconds": 156.53699999999998,
+              "energy": -23.558442868872795,
+              "local_energy": -23.558936208033106,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 5660,
+              "max_full_dimension": 5765,
+              "full_bonds": 19,
+              "matvec_calls": 293,
+              "sweep": 1
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "initial_energy": -23.558442863600575,
+          "initial_norm": 1.0000000000000022,
+          "configuration": "16:1",
+          "cutoff": 1e-20
+        },
+        {
+          "library": "MPSKit",
+          "timing_source": "library-reported sweep log (rounded)",
+          "measured_sweeps": 1,
+          "median_seconds": 486.59999999999997,
+          "final_energy": -23.558442867463988,
+          "sweeps": [
+            {
+              "seconds": 486.59999999999997,
+              "energy": -23.558442867463988,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 5660,
+              "max_full_dimension": 5765,
+              "full_bonds": 19,
+              "matvec_calls": 305,
+              "extra_local_residual_matvec_calls": 61,
+              "sweep": 1
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "initial_energy": -23.558442863602252,
+          "initial_norm": 1.0000000000000093,
+          "gc_seconds": 11.781890883,
+          "compile_seconds": 0.031687078,
+          "configuration": "2:8"
+        }
+      ]
+    },
+    {
+      "model": "Hubbard",
+      "geometry": "8x4",
+      "symmetry": "ChargeSU2",
+      "cap": 4096,
+      "cap_unit": "multiplets",
+      "particles": 28,
+      "initial_center_states": 4096,
+      "initial_max_states": 4096,
+      "measurements": [
+        {
+          "library": "AIforDMRG",
+          "timing_source": "solver sweep timer",
+          "measured_sweeps": 1,
+          "median_seconds": 108.147937513,
+          "final_energy": -23.564201733339907,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 108.147937513,
+              "energy": -23.564201733339907,
+              "local_energy": -23.564201733339896,
+              "max_states": 4096,
+              "center_states": 4096,
+              "center_full_dimension": 11672,
+              "max_full_dimension": 11869,
+              "full_bonds": 19,
+              "matvec_calls": 311,
+              "norm_error": 4.440892098500626e-16,
+              "discarded": 8.628157603038456e-06
+            }
+          ],
+          "measurement_date": "2026-12-22"
+        },
+        {
+          "library": "Block2",
+          "timing_source": "sum of library-reported half-sweep times",
+          "measured_sweeps": 1,
+          "median_seconds": 762.15,
+          "final_energy": -23.564201733378752,
+          "sweeps": [
+            {
+              "seconds": 762.15,
+              "energy": -23.564201733378752,
+              "local_energy": -23.56432694892338,
+              "max_states": 4096,
+              "center_states": 4096,
+              "center_full_dimension": 11672,
+              "max_full_dimension": 11869,
+              "full_bonds": 19,
+              "matvec_calls": 284,
+              "sweep": 1
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "initial_energy": -23.56420239689846,
+          "initial_norm": 1.0000000000000004,
+          "configuration": "16:1",
+          "cutoff": 1e-20
+        },
+        {
+          "library": "MPSKit",
+          "timing_source": "library-reported sweep log (rounded)",
+          "measured_sweeps": 1,
+          "median_seconds": 1753.1999999999998,
+          "final_energy": -23.564201733341545,
+          "sweeps": [
+            {
+              "seconds": 1753.1999999999998,
+              "energy": -23.564201733341545,
+              "max_states": 4096,
+              "center_states": 4096,
+              "center_full_dimension": 11672,
+              "max_full_dimension": 11869,
+              "full_bonds": 19,
+              "matvec_calls": 305,
+              "extra_local_residual_matvec_calls": 61,
+              "sweep": 1
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "initial_energy": -23.564202396900107,
+          "initial_norm": 1.0000000000000098,
+          "gc_seconds": 18.697079382,
+          "compile_seconds": 0.068212411,
+          "configuration": "2:8"
+        }
+      ]
+    },
+    {
+      "model": "J1-J2",
+      "geometry": "8x4",
+      "symmetry": "SpinSz",
+      "cap": 1024,
+      "cap_unit": "states",
+      "particles": 0,
+      "initial_center_states": 1024,
+      "initial_max_states": 1024,
+      "measurements": [
+        {
+          "library": "AIforDMRG",
+          "timing_source": "solver sweep timer",
+          "measured_sweeps": 1,
+          "median_seconds": 4.8911219909999994,
+          "final_energy": -17.203406536128938,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 4.8911219909999994,
+              "energy": -17.203406536128938,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 1024,
+              "max_full_dimension": 1024,
+              "full_bonds": 11,
+              "matvec_calls": 198,
+              "norm_error": 2.220446049250313e-16,
+              "discarded": 1.2537615354830524e-11
+            }
+          ],
+          "measurement_date": "2026-12-22"
+        },
+        {
+          "library": "ITensor C++",
+          "timing_source": "sweep observer; separate validation time excluded",
+          "measured_sweeps": 1,
+          "median_seconds": 18.493410223,
+          "final_energy": -17.203406536128956,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 18.493410223,
+              "energy": -17.203406536128956,
+              "local_energy": -17.203406536128885,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": 11,
+              "norm_error": 4.218847493575595e-15,
+              "discarded": 1.0832191061676202e-11
+            }
+          ],
+          "measurement_date": "2026-12-22",
+          "initial_energy": -17.203406536128917,
+          "initial_norm": 1.0000000000000038
+        },
+        {
+          "library": "Block2",
+          "timing_source": "sum of library-reported half-sweep times",
+          "measured_sweeps": 1,
+          "median_seconds": 12.796,
+          "final_energy": -17.203406536135052,
+          "sweeps": [
+            {
+              "seconds": 12.796,
+              "energy": -17.203406536135052,
+              "local_energy": -17.20340653623297,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 1024,
+              "max_full_dimension": 1024,
+              "full_bonds": 11,
+              "matvec_calls": 129,
+              "sweep": 1
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "initial_energy": -17.203406536128984,
+          "initial_norm": 1.0,
+          "configuration": "16:1",
+          "cutoff": 1e-20
+        },
+        {
+          "library": "ITensorMPS.jl",
+          "timing_source": "library-reported sweep time",
+          "measured_sweeps": 1,
+          "median_seconds": 63.308,
+          "final_energy": -17.203406536128973,
+          "sweeps": [
+            {
+              "seconds": 63.308,
+              "energy": -17.203406536128973,
+              "local_energy": -17.203406536128885,
+              "max_states": 1024,
+              "center_states": 1024,
+              "full_bonds": 11,
+              "matvec_calls": 182,
+              "sweep": 1
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "initial_energy": -17.203406536128924,
+          "initial_norm": 1.0000000000000038,
+          "gc_seconds": 13.526133803,
+          "compile_seconds": 0.469493751,
+          "configuration": "block:1"
+        },
+        {
+          "library": "MPSKit",
+          "timing_source": "library-reported sweep log (rounded)",
+          "measured_sweeps": 1,
+          "median_seconds": 25.78,
+          "final_energy": -17.20340653612886,
+          "sweeps": [
+            {
+              "seconds": 25.78,
+              "energy": -17.20340653612886,
+              "max_states": 1024,
+              "center_states": 1024,
+              "center_full_dimension": 1024,
+              "max_full_dimension": 1024,
+              "full_bonds": 11,
+              "matvec_calls": 181,
+              "extra_local_residual_matvec_calls": 61,
+              "sweep": 1
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "initial_energy": -17.203406536128927,
+          "initial_norm": 0.9999999999999978,
+          "gc_seconds": 2.271899379,
+          "compile_seconds": 0.034475918,
+          "configuration": "2:8"
+        }
+      ]
+    },
+    {
+      "model": "J1-J2",
+      "geometry": "8x4",
+      "symmetry": "SpinSU2",
+      "cap": 512,
+      "cap_unit": "multiplets",
+      "particles": 0,
+      "initial_center_states": 512,
+      "initial_max_states": 512,
+      "measurements": [
+        {
+          "library": "AIforDMRG",
+          "timing_source": "solver sweep timer",
+          "measured_sweeps": 1,
+          "median_seconds": 2.174510104,
+          "final_energy": -17.20340653703724,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 2.174510104,
+              "energy": -17.20340653703724,
+              "max_states": 512,
+              "center_states": 512,
+              "center_full_dimension": 1876,
+              "max_full_dimension": 2008,
+              "full_bonds": 9,
+              "matvec_calls": 165,
+              "norm_error": 0,
+              "discarded": 2.790133203096173e-13
+            }
+          ],
+          "measurement_date": "2026-12-22"
+        },
+        {
+          "library": "Block2",
+          "timing_source": "sum of library-reported half-sweep times",
+          "measured_sweeps": 1,
+          "median_seconds": 3.234,
+          "final_energy": -17.20340653703726,
+          "sweeps": [
+            {
+              "seconds": 3.234,
+              "energy": -17.20340653703726,
+              "local_energy": -17.20340653703727,
+              "max_states": 512,
+              "center_states": 512,
+              "center_full_dimension": 1876,
+              "max_full_dimension": 2032,
+              "full_bonds": 9,
+              "matvec_calls": 104,
+              "sweep": 1
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "initial_energy": -17.20340653703727,
+          "initial_norm": 0.9999999999999885,
+          "configuration": "16:1",
+          "cutoff": 1e-20
+        },
+        {
+          "library": "MPSKit",
+          "timing_source": "library-reported sweep log (rounded)",
+          "measured_sweeps": 1,
+          "median_seconds": 29.09,
+          "final_energy": -17.2034065370383,
+          "sweeps": [
+            {
+              "seconds": 29.09,
+              "energy": -17.2034065370383,
+              "max_states": 512,
+              "center_states": 512,
+              "center_full_dimension": 1876,
+              "max_full_dimension": 2008,
+              "full_bonds": 9,
+              "matvec_calls": 157,
+              "extra_local_residual_matvec_calls": 61,
+              "sweep": 1
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "initial_energy": -17.20340653703833,
+          "initial_norm": 1.000000000000008,
+          "gc_seconds": 3.474801342,
+          "compile_seconds": 0.046410383,
+          "configuration": "2:8"
+        }
+      ]
+    },
+    {
+      "model": "Hubbard",
+      "geometry": "8x6",
+      "symmetry": "ChargeSz",
+      "cap": 2048,
+      "cap_unit": "states",
+      "particles": 42,
+      "initial_center_states": 2048,
+      "initial_max_states": 2048,
+      "measurements": [
+        {
+          "library": "AIforDMRG",
+          "timing_source": "solver sweep timer",
+          "measured_sweeps": 3,
+          "median_seconds": 34.876068576,
+          "final_energy": -34.25960466927254,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 35.756536360999995,
+              "energy": -34.1570585447617,
+              "local_energy": -34.157058544761696,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 2048,
+              "max_full_dimension": 2048,
+              "full_bonds": 37,
+              "matvec_calls": 471,
+              "norm_error": 4.440892098500626e-16,
+              "discarded": 0.0006854079531145929
+            },
+            {
+              "sweep": 2,
+              "seconds": 34.876068576,
+              "energy": -34.2212288308671,
+              "local_energy": -34.2212288308671,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 2048,
+              "max_full_dimension": 2048,
+              "full_bonds": 37,
+              "matvec_calls": 471,
+              "norm_error": 2.220446049250313e-16,
+              "discarded": 0.0006220102751092072
+            },
+            {
+              "sweep": 3,
+              "seconds": 34.645883117,
+              "energy": -34.25960466927254,
+              "local_energy": -34.25960466927253,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 2048,
+              "max_full_dimension": 2048,
+              "full_bonds": 37,
+              "matvec_calls": 471,
+              "norm_error": 0,
+              "discarded": 0.0005005005037088547
+            }
+          ],
+          "measurement_date": "2026-12-22"
+        },
+        {
+          "library": "DMRGKit",
+          "timing_source": "library-reported sweep time",
+          "measured_sweeps": 3,
+          "median_seconds": 411.506,
+          "final_energy": -34.25960466927254,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 419.239,
+              "local_energy": -34.157058544761696,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 2048,
+              "max_full_dimension": 2048,
+              "full_bonds": 37,
+              "matvec_calls": 470,
+              "norm_error": 0.0,
+              "observer_wall_seconds": 428.02556586265564
+            },
+            {
+              "sweep": 2,
+              "seconds": 411.506,
+              "local_energy": -34.22122883086712,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 2048,
+              "max_full_dimension": 2048,
+              "full_bonds": 37,
+              "matvec_calls": 470,
+              "norm_error": 2.220446049250313e-16,
+              "observer_wall_seconds": 411.50638604164124
+            },
+            {
+              "sweep": 3,
+              "seconds": 408.661,
+              "local_energy": -34.259604669272534,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 2048,
+              "max_full_dimension": 2048,
+              "full_bonds": 37,
+              "matvec_calls": 470,
+              "norm_error": 0.0,
+              "observer_wall_seconds": 408.6610028743744
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "gc_seconds": 18.161286052,
+          "compile_seconds": 0.584256946,
+          "configuration": "2:8",
+          "initial_energy": -34.102536888320614,
+          "initial_norm": 1.0000000000000018,
+          "factorize": false
+        }
+      ]
+    },
+    {
+      "model": "Hubbard",
+      "geometry": "8x6",
+      "symmetry": "ChargeSU2",
+      "cap": 2048,
+      "cap_unit": "multiplets",
+      "particles": 42,
+      "initial_center_states": 2048,
+      "initial_max_states": 2048,
+      "measurements": [
+        {
+          "library": "AIforDMRG",
+          "timing_source": "solver sweep timer",
+          "measured_sweeps": 3,
+          "median_seconds": 52.316530923,
+          "final_energy": -34.721400036807594,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 55.094511008,
+              "energy": -34.53617963904157,
+              "local_energy": -34.53617963904158,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 6096,
+              "max_full_dimension": 6432,
+              "full_bonds": 35,
+              "matvec_calls": 471,
+              "norm_error": 2.220446049250313e-16,
+              "discarded": 0.0005562564117681144
+            },
+            {
+              "sweep": 2,
+              "seconds": 52.316530923,
+              "energy": -34.64817952343955,
+              "local_energy": -34.64817952343955,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 5864,
+              "max_full_dimension": 6162,
+              "full_bonds": 35,
+              "matvec_calls": 471,
+              "norm_error": 2.220446049250313e-16,
+              "discarded": 0.0005124601969276054
+            },
+            {
+              "sweep": 3,
+              "seconds": 51.822223734,
+              "energy": -34.721400036807594,
+              "local_energy": -34.721400036807594,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 5773,
+              "max_full_dimension": 6103,
+              "full_bonds": 35,
+              "matvec_calls": 471,
+              "norm_error": 2.220446049250313e-16,
+              "discarded": 0.00044204357969141226
+            }
+          ],
+          "measurement_date": "2026-12-22"
+        },
+        {
+          "library": "DMRGKit",
+          "timing_source": "library-reported sweep time",
+          "measured_sweeps": 3,
+          "median_seconds": 335.526,
+          "final_energy": -34.72249775236485,
+          "sweeps": [
+            {
+              "sweep": 1,
+              "seconds": 328.898,
+              "local_energy": -34.54214332935582,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 5563,
+              "max_full_dimension": 5772,
+              "full_bonds": 35,
+              "matvec_calls": 470,
+              "norm_error": 0.0,
+              "observer_wall_seconds": 333.14400696754456
+            },
+            {
+              "sweep": 2,
+              "seconds": 335.526,
+              "local_energy": -34.65774356898953,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 5315,
+              "max_full_dimension": 5745,
+              "full_bonds": 35,
+              "matvec_calls": 470,
+              "norm_error": 4.440892098500626e-16,
+              "observer_wall_seconds": 335.5263509750366
+            },
+            {
+              "sweep": 3,
+              "seconds": 339.599,
+              "local_energy": -34.72249775236486,
+              "max_states": 2048,
+              "center_states": 2048,
+              "center_full_dimension": 5216,
+              "max_full_dimension": 5733,
+              "full_bonds": 35,
+              "matvec_calls": 470,
+              "norm_error": 4.440892098500626e-16,
+              "observer_wall_seconds": 339.5986828804016
+            }
+          ],
+          "measurement_date": "2026-12-20–21",
+          "gc_seconds": 24.332361677,
+          "compile_seconds": 6.677620761,
+          "configuration": "16:1",
+          "initial_energy": -34.44887333113795,
+          "initial_norm": 1.000000000000012,
+          "factorize": false
+        }
+      ]
+    }
+  ],
+  "native_compiler": "Intel oneAPI DPC++/C++ Compiler 2025.1.1",
+  "software_versions": {
+    "ITensor C++": "3.2.0",
+    "Block2": "0.5.4",
+    "Julia": "1.13.5",
+    "ITensors": "0.9.34",
+    "ITensorMPS.jl": "0.4.4",
+    "MPSKit": "0.14.2",
+    "TensorKit": "0.17.5",
+    "DMRGKit": "0.1.0"
+  }
+}
