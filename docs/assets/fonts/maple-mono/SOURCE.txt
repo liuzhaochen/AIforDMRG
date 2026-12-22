@@ -1,0 +1,6 @@
+Maple Mono v7.9
+https://github.com/subframe7536/maple-font/releases/tag/v7.9
+Source archive: https://github.com/subframe7536/maple-font/releases/download/v7.9/MapleMono-Woff2.zip
+
+The four WOFF2 font files are unmodified files from the upstream release.
+They are distributed under the SIL Open Font License 1.1 in LICENSE.txt.

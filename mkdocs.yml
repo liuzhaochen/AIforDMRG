@@ -1,0 +1,81 @@
+site_name: AIforDMRG
+site_description: An AI-developed high-performance CPU DMRG library
+site_url: https://liuzhaochen.github.io/AIforDMRG/
+repo_url: https://github.com/liuzhaochen/AIforDMRG
+repo_name: liuzhaochen/AIforDMRG
+edit_uri: blob/main/docs/
+
+strict: true
+site_dir: build/docs-site
+
+theme:
+  name: material
+  font: false
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Getting started: getting-started.md
+  - User guide:
+      - Overview: USAGE.md
+      - Hamiltonians and symmetries: models.md
+      - Initial MPS: initial-states.md
+      - Sweep controls: sweeps.md
+      - Complex Hamiltonians: complex.md
+      - Observers: observers.md
+      - Observables and measurements: observables.md
+      - Checkpoints and continuation: checkpoints.md
+      - Disk-backed environments: disk.md
+  - Examples: examples.md
+  - API reference: reference.md
+  - Benchmarks: benchmarks.md
+
+plugins:
+  - search
+
+hooks:
+  - scripts/docs_hooks.py
+
+watch:
+  - benchmark/RESULTS.md
+
+markdown_extensions:
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_css:
+  - stylesheets/site.css
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+copyright: Copyright &copy; 2026 Zhaochen Liu. Apache-2.0.

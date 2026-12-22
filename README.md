@@ -27,7 +27,7 @@ The implementation may be highly specialized. The evidence for its correctness a
 
 The solver is native C++20 and supports five symmetry modes for spin and electron models, including genuine reduced non-Abelian SU(2), FP64 and Complex128 arithmetic, two-site DMRG, single-site RSVD post-expansion, and asynchronous disk-backed environments. Hamiltonians are defined with `OpSum` or `ComplexOpSum`, with automatic fermionic signs and selection of contraction and decomposition strategies.
 
-[Performance comparisons](benchmark/RESULTS.md) · [Examples](example/) · [License](LICENSE)
+[Documentation](https://liuzhaochen.github.io/AIforDMRG/) · [Performance comparisons](benchmark/RESULTS.md) · [Examples](example/) · [License](LICENSE)
 
 ## Preliminary performance measurements
 
@@ -40,7 +40,7 @@ Representative timings for the 8×4 Hubbard cylinder at filling 7/8 and U/t = 8,
 | Hubbard 8×4 | ChargeSz | 4096 | 1 | 81.304 | 582.135 | 1410.026 | 558.249 | 1153.20 | — |
 | Hubbard 8×4 | ChargeSU2 | 1024 | 3 | 4.296 | — | — | 30.608 | 142.068 | 54.574 |
 
-These preliminary timings describe the specific configurations tested. Performance depends on the software version, numerical algorithm, operator representation, threading and hardware. The AIforDMRG timings use this release. ITensor C++ v3.2.0 was measured again on the same inputs. The remaining columns use matching measurements from the earlier comparison campaign. We welcome reproducible suggestions for improved benchmark configurations. See the [complete benchmark results](benchmark/RESULTS.md) for additional models, measurement conditions, recorded numerical results and disk-backed performance.
+These preliminary timings describe the specific configurations tested. Performance depends on the software version, numerical algorithm, operator representation, threading and hardware. The AIforDMRG timings use the code in this release. The other software versions and measurement settings are documented in the full results. We welcome reproducible suggestions for improved benchmark configurations. See the [complete benchmark results](benchmark/RESULTS.md) for additional models, measurement conditions, recorded numerical results and disk-backed performance.
 
 ## Build and test
 
@@ -152,7 +152,7 @@ All five symmetry modes have passed independent exact-diagonalization checks in 
 
 ## User guide
 
-The [detailed user guide](docs/USAGE.md) covers [local operator conventions](docs/USAGE.md#local-operators-and-conventions), [Complex128](docs/USAGE.md#complex-hamiltonians), [random and product initial MPS and warm starts](docs/USAGE.md#choose-an-initial-mps), [sweep schedules](docs/USAGE.md#sweep-schedules), [observables](docs/USAGE.md#measure-observables), [checkpoints and resumption](docs/USAGE.md#save-and-resume-long-calculations), and [disk-backed environments](docs/USAGE.md#disk-backed-environments).
+The [detailed user guide](docs/USAGE.md) covers [local operator conventions](docs/models.md#local-operators-and-conventions), [Complex128](docs/complex.md), [random and product initial MPS and warm starts](docs/initial-states.md), [sweep schedules](docs/sweeps.md#sweep-schedules), [observers](docs/observers.md), [observables and measurements](docs/observables.md), [checkpoints and resumption](docs/checkpoints.md), and [disk-backed environments](docs/disk.md).
 
 ## Examples and library layout
 
@@ -194,9 +194,22 @@ Detailed performance comparisons are in [benchmark/RESULTS.md](benchmark/RESULTS
 
 AIforDMRG is licensed under [Apache-2.0](LICENSE).
 
+## Documentation development
+
+The documentation is built from Markdown using MkDocs and Material for MkDocs. To preview changes locally, run from the repository root.
+
+```bash
+python3 -m venv .venv-docs
+source .venv-docs/bin/activate
+python -m pip install -r docs/requirements.txt
+python -m mkdocs serve
+```
+
+Run `python -m mkdocs build --strict` to validate the website. GitHub Actions builds documentation changes in pull requests and publishes the website after changes merge into `main`.
+
 ## AI Usage
 
-AIforDMRG has been developed using Codex with the following AI model configurations.
+*AIforDMRG* has been developed using Codex with the following AI model configurations.
 
 - **6.3-Astra** (`xhigh` reasoning effort)
 - **6.2-Sol** (`xhigh` reasoning effort)

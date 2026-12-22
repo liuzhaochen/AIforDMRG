@@ -1,13 +1,13 @@
 # Benchmarks
 
-[RESULTS.md](RESULTS.md) reports preliminary timings for the configurations measured during development. The [machine-readable measurement data](data/two_site_results.json) include individual sweep times, actual dimensions, energy and recorded solver-work counters. These measurements provide reproducible reference points for further optimization. We welcome suggestions for improved configurations of any participating library.
+[RESULTS.md](RESULTS.md) reports preliminary timings for the configurations measured during development. The [machine-readable measurement data](data/two_site_results.json) include individual sweep times, actual dimensions, energy and recorded solver-work counters. These measurements provide reference points for further optimization. We welcome suggestions for improved configurations of any participating library.
 
 ## Measurement protocol
 
 - Start with a small-cap smoke test (for example, cap 64) to check that the imported states have matching energies, norms and dimensions. Use a common physical Hamiltonian and identical warm MPS within each comparison. Before collecting timings, verify that both the actual central and maximum bond dimensions equal the target cap.
 - Keep the precision, CPU allocation, requested cap, sweep count and local Krylov limit fixed. Record the actual local operator applications, energy and dimensions. Local stopping and truncation can differ between packages.
 - Warm up Julia before formal timing. Record GC and residual compilation separately and retain GC in the reported sweep times.
-- Run each package separately within the same CPU allocation. Save the command, version, library/thread configuration and logs. The historic warm states are archived by the maintainers. Newly generated warm states can have different sector distributions and timings.
+- Run each package separately within the same CPU allocation. Save the command, version, library/thread configuration and logs. The warm states used in the measurements are retained by the maintainers. Newly generated warm states can have different sector distributions and timings.
 
 A cap64 compatibility check of the shipped adapters on four physical cores verified common initial energies across all five external libraries (spread below `5e-14`), successful complete sweeps in all six libraries and actual maximum dimension 64. The final energies differed by less than `8e-7` for that fixed-work check. The check validates the import and execution protocol on a small case.
 
@@ -51,7 +51,7 @@ Other native drivers cover SVD, contraction replay, environment memory, measurem
 
 ## Block2, ITensorMPS.jl, MPSKit and DMRGKit
 
-The [external drivers](sota/) accept native real MPS interchange files. Install each external package and its dependencies in a dedicated environment. The historical configurations used Block2 0.5.4, Julia 1.13.5, ITensors 0.9.34, ITensorMPS 0.4.4, MPSKit 0.14.2, TensorKit 0.17.5, MPSKitModels 0.4.8, KrylovKit 0.10.4 and MKL.jl 0.9.1. The Python driver also requires NumPy. The Julia drivers require JSON3 and the respective tensor-network packages listed in their `using` statements.
+The [external drivers](sota/) accept native real MPS interchange files. Install each external package and its dependencies in a dedicated environment. The configurations reported in the results used Block2 0.5.4, Julia 1.13.5, ITensors 0.9.34, ITensorMPS 0.4.4, MPSKit 0.14.2, TensorKit 0.17.5, MPSKitModels 0.4.8, KrylovKit 0.10.4 and MKL.jl 0.9.1. The Python driver also requires NumPy. The Julia drivers require JSON3 and the respective tensor-network packages listed in their `using` statements.
 
 The Julia drivers take positional arguments `CHECKPOINT CAP SWEEPS LENGTH WIDTH KRYLOV BLAS_THREADS`. The following commands assume the corresponding dependencies are installed. Add `--project=PATH` to Julia to select your benchmark environment.
 
@@ -70,7 +70,7 @@ BENCH_CONFIGS=2:8 taskset -c "$CPU_LIST" julia -t 16 benchmark/sota/repeat_mpski
     runs/benchmark/warm.mps 1024 3 8 4 5 8 > runs/benchmark/mpskit.log
 ```
 
-The ITensorMPS driver uses an Abelian MPS. Its default MPO construction here matches the historical grouped QN representation. Set `BENCH_SPLITBLOCKS=explicit` to test the explicitly split MPO representation, and `BENCH_CONFIGS=blas:16 BENCH_MKL_THREADS=16` to explore a BLAS-threaded configuration. The driver reports the actual thread and MPO settings. ITensor also provides its own [benchmark suite](https://github.com/ITensor/ITensorBenchmarks.jl).
+The ITensorMPS driver uses an Abelian MPS. Its default MPO construction here uses the grouped QN representation reported in the main results table. Set `BENCH_SPLITBLOCKS=explicit` to test the explicitly split MPO representation, and `BENCH_CONFIGS=blas:16 BENCH_MKL_THREADS=16` to explore a BLAS-threaded configuration. The driver reports the actual thread and MPO settings. ITensor also provides its own [benchmark suite](https://github.com/ITensor/ITensorBenchmarks.jl).
 
 Block2 and MPSKit support the reduced SU(2) comparisons through the interchange importers. DMRGKit 0.1.0 requires a separately available installation of that package. Its driver uses `ProjMPO(H; factorize=false)` and the measured configurations were `2:8` for ChargeSz and `16:1` for ChargeSU2.
 
@@ -79,7 +79,7 @@ BENCH_CONFIGS=2:8 taskset -c "$CPU_LIST" julia -t 16 benchmark/sota/dmrgkit_driv
     runs/benchmark/warm.mps 1024 3 8 4 5 8 > runs/benchmark/dmrgkit.log
 ```
 
-The external logs contain both library diagnostic text and JSON records. Use the `input` record to check initial energy, norm and dimensions. For the historical timing convention, sum successive pairs of Block2 `Time sweep` half-sweep times, use ITensorMPS `After sweep` and DMRGKit `Sweep` times from the formal run after warmup, and use MPSKit's per-sweep finalize callback intervals for multi-sweep measurements. Read the final `summary` record for the total DMRG call, final energy and dimensions, and Julia's GC and compile times where available. Take the median of the selected full-sweep timings. The JSON dataset records these timing sources and available numerical diagnostics.
+The external logs contain both library diagnostic text and JSON records. Use the `input` record to check initial energy, norm and dimensions. To extract the reported full-sweep timings, sum successive pairs of Block2 `Time sweep` half-sweep times, use ITensorMPS `After sweep` and DMRGKit `Sweep` times from the formal run after warmup, and use MPSKit's per-sweep finalize callback intervals for multi-sweep measurements. Read the final `summary` record for the total DMRG call, final energy and dimensions, and Julia's GC and compile times where available. Take the median of the selected full-sweep timings. The JSON dataset records these timing sources and available numerical diagnostics.
 
 ## ITensor C++
 
@@ -93,7 +93,7 @@ taskset -c "$CPU_LIST" build/itensor-benchmark-v320/dmrg runs/benchmark/warm.mps
 
 The positional arguments following the MPS file are `LX LY periodic N twoSz cap sweeps niter omp_threads mkl_threads energy_tol errgoal`. Here `niter=4` corresponds to a maximum local Davidson subspace dimension of five, with 16 OpenMP threads, one MKL thread and energy-based early stopping disabled. For a SpinSz MPS, use `N=0` and append `spin-j1j2`. Inspect the `input` record for the initial energy, norm and actual dimensions, then take the median of the `seconds` fields in the complete `sweep` records. The adapter reports the extra energy and norm validation cost separately as `measure_seconds`.
 
-The historical C++ [run script](itensor/run.sh) also supports native warm-state generation and recording execution metadata.
+The C++ [run script](itensor/run.sh) also supports native warm-state generation and recording execution metadata.
 
 ## Disk-backed environments
 

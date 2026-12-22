@@ -1,0 +1,168 @@
+@font-face {
+  font-family: "Maple Mono";
+  src: url("../assets/fonts/maple-mono/MapleMono-Regular.ttf.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maple Mono";
+  src: url("../assets/fonts/maple-mono/MapleMono-Italic.ttf.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maple Mono";
+  src: url("../assets/fonts/maple-mono/MapleMono-Bold.ttf.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maple Mono";
+  src: url("../assets/fonts/maple-mono/MapleMono-BoldItalic.ttf.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --md-code-font: "Maple Mono";
+}
+
+/* Compact, readable scientific documentation. */
+.md-grid {
+  max-width: 67rem;
+}
+
+.md-header,
+.md-header--shadow {
+  background-color: var(--site-header-background);
+  color: var(--site-header-text);
+  border-bottom: 1px solid var(--site-border);
+  box-shadow: none;
+}
+
+.md-footer {
+  border-top: 1px solid var(--site-border);
+}
+
+.md-footer-meta {
+  border-top: 1px solid var(--site-border);
+}
+
+@media screen and (min-width: 60em) {
+  .md-search__form,
+  .md-search__form:hover {
+    background-color: var(--site-search-background);
+    border: 1px solid var(--site-border);
+  }
+
+  .md-search__input {
+    color: var(--site-header-text);
+  }
+
+  .md-search__input::placeholder,
+  .md-search__input + .md-search__icon,
+  .md-search__input ~ .md-search__icon {
+    color: var(--site-header-muted);
+  }
+}
+
+@media screen and (max-width: 76.234375em) {
+  .md-nav--primary .md-nav__title[for="__drawer"],
+  .md-nav__source {
+    background-color: var(--site-header-background);
+    color: var(--site-header-text);
+    border-bottom: 1px solid var(--site-border);
+  }
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h2 {
+  font-weight: 600;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-fg-color: #24292f;
+  --md-default-fg-color--light: #59636e;
+  --md-primary-fg-color: #315c83;
+  --md-primary-fg-color--light: #50799e;
+  --md-primary-fg-color--dark: #254764;
+  --md-accent-fg-color: #315c83;
+  --md-accent-fg-color--transparent: #315c831a;
+  --md-typeset-a-color: #315c83;
+  --md-footer-bg-color: #f5f6f8;
+  --md-footer-bg-color--dark: #f5f6f8;
+  --md-footer-fg-color: #24292f;
+  --md-footer-fg-color--light: #59636e;
+  --md-footer-fg-color--lighter: #59636e;
+  --site-header-background: #ffffff;
+  --site-header-text: #24292f;
+  --site-header-muted: #59636e;
+  --site-search-background: #f5f6f8;
+  --site-border: #e5e7eb;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #98b7d6;
+  --md-primary-fg-color--light: #b4cbe2;
+  --md-primary-fg-color--dark: #7599bb;
+  --md-accent-fg-color: #98b7d6;
+  --md-accent-fg-color--transparent: #98b7d61a;
+  --md-typeset-a-color: #98b7d6;
+  --md-footer-bg-color: #242b34;
+  --md-footer-bg-color--dark: #242b34;
+  --md-footer-fg-color: #dde3ea;
+  --md-footer-fg-color--light: #b1bbc7;
+  --md-footer-fg-color--lighter: #b1bbc7;
+  --site-header-background: #20262e;
+  --site-header-text: #dde3ea;
+  --site-header-muted: #b1bbc7;
+  --site-search-background: #2b333d;
+  --site-border: #394352;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.73rem;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.75em 0.9em;
+}
+
+.md-typeset h1.project-title {
+  font-family: var(--md-code-font-family);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.035em;
+}
+
+.md-typeset em.project-name {
+  font-family: var(--md-code-font-family);
+  font-style: italic;
+}
+
+.md-header__topic:first-child .md-ellipsis,
+.md-nav--primary > .md-nav__title {
+  font-family: var(--md-code-font-family);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.md-nav__link[href="#why-aifordmrg"] .md-ellipsis,
+.md-source__repository {
+  font-family: var(--md-code-font-family);
+  font-style: italic;
+}
