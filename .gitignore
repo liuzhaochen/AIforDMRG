@@ -6,3 +6,4 @@ __pycache__/
 *.mps
 *.restart
 *.restart.lock
+/.venv-docs/
